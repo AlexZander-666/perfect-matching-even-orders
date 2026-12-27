@@ -1,0 +1,286 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\hypersetup{pdfauthor={Bowen Zuo and Xiaojuan Luo},pdftitle={Failure of the last log-concavity inequality at every even order from 66},
+  pdfsubject={Independent sets in trees with perfect matchings}}
+\definecolor{navy}{HTML}{12293B}
+\definecolor{accent}{HTML}{007567}
+\definecolor{slate}{HTML}{40596C}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}INDEPENDENCE POLYNOMIALS}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}TREES WITH PERFECT MATCHINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Bowen Zuo and Xiaojuan Luo}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\sect}[2]{\par\medskip{\large\sffamily\bfseries\color{accent}#1\quad\color{navy}#2}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{navy}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\gap}{AC-B^2}
+\begin{document}
+\raggedbottom
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}Failure of the last log-concavity inequality\\
+at every even order from 66\par}
+\smallskip
+{\sffamily\bfseries Bowen Zuo \quad Xiaojuan Luo}\par
+{\small East China University of Science and Technology\\
+Bowen Zuo, \texttt{blackwhitez246@gmail.com} \quad
+Corresponding author Xiaojuan Luo, \texttt{luoxj@ecust.edu.cn}}\par
+\medskip
+\key{Abstract.} We construct a tree with a perfect matching at each even order
+from 66 for which the penultimate independent-set count violates log-concavity.
+A uniform estimate covers orders from 80. Seven direct calculations complete
+the range. The construction and inequality are formalized in Lean 4.
+
+For a tree $T$, let $a_j(T)$ count its independent vertex sets of size $j$, each set counted once.
+Write $(A,B,C)=(a_m,a_{m-1},a_{m-2})$ on a tree with $m$ matching edges covering all vertices.
+
+\key{Theorem.} For every integer $m\ge 33$ there exists a finite simple tree on $2m$ vertices
+with a perfect matching and $B^2<AC$.
+
+Fan \cite[Theorem 1.1]{min} proved that 66 is the least possible order.
+We vary the multiplicities on his skeleton and replace the squares in his
+count \cite[Fig.~1 and (2.1)--(2.3)]{min} by products of the two arm polynomials.
+Fan's earlier Theorem~4.1 \cite{fan} covers $m=7p+3$ for $p\ge6$.
+Our aim is to cover every intervening order down to the minimum. Section~6
+compares the thresholds.
+
+\sect{1}{A tree at each prescribed order}
+Write $m-12=7p+j$, where $0\le j\le6$ and $p\ge3$. Put $i=\lfloor j/2\rfloor$,
+$k=\lceil j/2\rceil$. Attach paths of length two with distinct new vertices, using
+the multiplicities
+\begin{equation}
+ (a,b,c,d,e)=(2p+3+i,\ p,\ p+1,\ p,\ 2p+3+k).
+ \label{def}
+\end{equation}
+\begin{center}
+\includegraphics[width=.98\linewidth]{skeleton.pdf}
+\end{center}
+Start with the path $V_A,U_A,V_B,U_B,V_C,U_D,V_D,U_E,V_E$ and add the edge
+$V_CU_C$. The bases of the five groups, in order, are $V_A,U_B,U_C,U_D,V_E$.
+Each attachment
+adds two vertices and two edges and preserves treehood. The five pairs $U_sV_s$
+and the outer edges of the new paths form a perfect matching of size
+$5+a+b+c+d+e=12+j+7p=m$. An independent set uses at most one vertex of each
+pair. Either colour class of the tree uses exactly one, so $\alpha(T)=m$.
+
+\sect{2}{Count the empty pairs}
+Let $x$ mark a matching pair with neither endpoint chosen. Each independent set
+of size $m-r$ leaves precisely $r$ pairs empty, so the generating polynomial is
+\[
+ F(x)=\sum_{r=0}^m a_{m-r}x^r.
+\]
+For each attached path the factor is
+$P=2+x$ if its base is absent and $Q=1+x$ if its base is present.
+For the outer pair $A$ with its paths set
+\[
+ W=QP^a+Q^a,\qquad W_0=Q^a+xP^a .
+\]
+These count all choices and those excluding $U_A$, respectively. If $U_B$ is excluded,
+choosing $V_B$ excludes $U_A$, while an empty $B$-pair allows all outer choices.
+The restricted and unrestricted arm polynomials are therefore
+\begin{equation}
+ Z=P^b(W_0+xW)=P^b(Q^{a+1}+xP^{a+1}),\qquad H=Q^bW+Z.
+ \label{arms}
+\end{equation}
+\newpage
+\sect{3}{A uniform bound for the whole middle coefficient}
+Write $\widetilde H,\widetilde Z$ for the same expressions with $(a,b)$ replaced by
+$(e,d)$. Selecting $U_C$, selecting $V_C$, and selecting neither give the three
+terms, respectively, in
+\begin{equation}
+ F=Q^c H\widetilde H + P^c Z\widetilde Z + xP^c H\widetilde H.
+ \label{central}
+\end{equation}
+We show $\gap>0$ for $p\ge4$. Set
+\[
+ Y=2^p,\qquad u=2^a,\qquad v=2^e,\qquad c=p+1.
+\]
+Use $h,h_1$ for the constant and linear coefficients of $H$, and $z,z_1$ for
+those of $Z$. A tilde denotes the right arm. Since $b=d=p$, expansion of
+\eqref{arms} gives
+\begin{align*}
+ h&=u+1+Y,& z&=Y,\\
+ z_1&=2uY+(a+1+p/2)Y,&
+ h_1&=z_1+(p+1+a/2)u+a+p .
+\end{align*}
+In \eqref{central} all coefficients are nonnegative. In particular the product of
+the two linear terms of $Z,\widetilde Z$ suffices to give
+\begin{align}
+ A&=h\widetilde h+2Y^3\ge uv,&
+ C&\ge 2Y z_1\widetilde z_1\ge8uvY^3.\label{AC}
+\end{align}
+For $B$ we retain every term, using $[x]P^c=cY$.
+\begin{equation}
+ B=\underbrace{(c+2Y)h\widetilde h+h_1\widetilde h+h\widetilde h_1}_{B_1}
+ +\underbrace{cY^3+2Y^2(z_1+\widetilde z_1)}_{B_2}.
+ \label{B}
+\end{equation}
+
+\key{Bounds on one arm.} We have $Y\ge4p\ge16$ by induction starting at $p=4$.
+For $n=a$ or $e$, $2p+3\le n\le2p+6$. Hence $u,v\ge8Y^2\ge32(1+Y)$,
+so $h\le33u/32$ and $\widetilde h\le33v/32$. Also
+\[
+ p+1+n/2\le 2p+4\le3Y/4,\qquad n+p\le2Y,\qquad n+1+p/2\le2Y.
+\]
+Consequently $z_1\le h_1\le 2uY+3uY/4+2Y+2Y^2\le3uY$,
+since $2Y+2Y^2\le4Y^2\le u\le uY/4$. On the right,
+$\widetilde z_1\le\widetilde h_1\le3vY$.
+
+\key{Combining both arms.} Since $c\le Y/2$,
+\[
+ B_1\le\left(\frac52\left(\frac{33}{32}\right)^2+6\frac{33}{32}\right)uvY
+ =\frac{18117}{2048}uvY <9uvY .
+\]
+Each of $8Y^2u$ and $8Y^2v$ is at most $uv$. Adding and halving gives
+$4Y^2(u+v)\le uv$. Also $2c\le Y\le v$ and $Y^2\le u$, so $2cY^2\le uv$.
+Applying these inequalities separately gives
+\[
+ B_2\le cY^3+6Y^3(u+v)\le \tfrac12 uvY+\tfrac32 uvY=2uvY.
+\]
+Combining $B\le11uvY$ with \eqref{AC} gives the uniform margin
+\begin{equation}
+ \boxed{\quad \gap \ \ge\ (8Y-121)(uvY)^2>0. \quad}
+ \label{margin}
+\end{equation}
+At the smallest scale covered here, $Y=16$ and $8Y-121=7$.
+\newpage
+\sect{4}{The first seven orders}
+At $p=3$ the bound \eqref{margin} cannot certify positivity.
+For each $j=0,\ldots,6$ use \eqref{def} and multiply \eqref{arms} and
+\eqref{central} modulo $x^3$. Explicitly, $[x^r](q+x)^n=\binom nr q^{n-r}$
+for $0\le r\le n$ and zero otherwise. The product of rows $(s,t,w)$ and
+$(s',t',w')$ is $(ss',st'+ts',sw'+tt'+ws')$.
+This gives the following seven rows.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{rcrrrr}
+\toprule
+$m$&$(a,e)$&$A$&$B$&$C$&$\gap$\\ \midrule
+33&(9,9)&272465&20730788&1623529558&12589409919526\\
+34&(9,10)&539217&40398069&3240732154&115453890954657\\
+35&(10,10)&1068113&78686790&6466780655&715641565249915\\
+36&(10,11)&2125905&155782807&12954517813&3271791234446516\\
+37&(11,11)&4232273&308394728&25947128012&14708021054537292\\
+38&(11,12)&8445009&615705401&52079663540&60720086491701059\\
+39&(12,12)&16852049&1229237130&104524234477&250423599323256473\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $b=d=3$ and $c=4$. The first row is Fan's example \cite{min}.
+For each $p\ge4$ the construction covers the entire interval
+$[12+7p,18+7p]\cap\Z$. Its first interval begins at 40, immediately after
+the table, and each next interval starts one above the preceding endpoint.
+This proves the theorem. \hfill$\square$
+
+\sect{5}{Verification against the original vertex sets}
+A second calculation works directly on the original vertices. Choose any root. At a vertex $w$ let $D_w$ and $I_w$
+count independent subsets of its descendant tree excluding and including $w$,
+using a variable $y$ for the selected vertices. For children $t$ of $w$,
+\[
+ D_w=\prod_t(D_t+I_t),\qquad I_w=y\prod_t D_t .
+\]
+At the root, the coefficients of $y^m,y^{m-1},y^{m-2}$ in $D_w+I_w$ give
+the three entries without using matching states. This calculation gives the
+same entries in the table and in the next interval.
+
+The Lean proof builds the tree by joining roots of disjoint trees. It verifies
+the matching, splits actual independent vertex sets by root membership, and
+reverses the ordinary polynomial at the matching size.
+The theorem \texttt{Tail41.central\_coeff} identifies each coefficient in
+\eqref{central}; \texttt{Tail41.front} checks the table's inequalities and
+\texttt{Tail41.margin} proves the bound for $p\ge4$. The fully expanded
+conclusion is \texttt{Tail41.all\_orders\_explicit}.
+
+
+\key{An asymmetric check.} At $m=34$ the left and right outer multiplicities
+are 9 and 10. For the constant term, $H(0)=521$, $\widetilde H(0)=1033$,
+and $Z(0)=\widetilde Z(0)=8$. Hence
+\[
+ A=521\cdot1033+16\cdot8^2=539217 .
+\]
+Squaring the left arm would reproduce the first row instead. At $m=33$
+the empty central pair contributes nothing to $A$ but adds
+$16\cdot521^2=4343056$ to $B$. These two checks separate an incorrect use
+of symmetry from an incorrect shift in the empty state.
+
+\key{Scope of verification.} The formal result uses one graph in all three
+counts. The vertices in each independent set form an unordered finite set.
+The edge matching is a witness for the graph and never multiplies a count.
+The inequality uses only the original graph definitions and the constructions
+of Sections~1--4. The historical comparison below is separate from the
+formal proof.
+
+\newpage
+\sect{6}{Comparison with earlier bounds}
+Here we compare estimates. The proof above is independent of the results
+cited in this section. In Fan's Construction~6.1 \cite{fan}, an arrow $s\to t$
+means the edge $U_sV_t$. Take the core $A\to B\to C\leftarrow D\leftarrow E$.
+Use incoming leaves at $A,E$ and outgoing leaves at $B,C,D$. A chosen base
+forces each attached nonempty pair to a single choice. Otherwise both choices
+are free. Thus Fan's $M_r$ is the largest free weight with at most $r$ empty
+core pairs.
+
+\key{Fixed weights.} Absorb the $3+i,1,3+k$ fixed paths at $A,C,E$
+into the core with weight zero. This gives $D=12+j$ pairs and variable
+weights $(2,1,1,1,2)$ of sum 7. Every legal assignment on the five original
+pairs extends to the added pairs without further deletions. Conversely,
+restriction cannot increase the number of deletions. The minimum forced
+weights for budgets $0,1,2$ are $3,2,0$, respectively, by the arm calculation
+below with outer costs 2 and all other costs 1. Hence $(M_0,M_1,M_2)=(4,5,7)$.
+Since $\lceil\log_2(D+7)\rceil=5$, Theorem~6.4 of \cite{fan} applies at
+$p\ge64(19+j)^2$. Eventual coverage of every residue thus follows from prior
+work once the parameters are fixed.
+
+\key{A sharper comparison.} At a given $p,j$, keep just the five core pairs.
+Use $(a,p,p+1,p,e)$ as weights, with scale one in Lemma~6.3 of \cite{fan}.
+For an intact arm the minimum forced cost is $p$ when its inner base is
+allowed. If $V_C$ is selected the inner base is forbidden and the cost is
+the outer weight. Emptying the inner pair reduces the cost to zero in either case.
+With no empty pair the optimum is $\min(3p+1,a+e)=3p+1$.
+With one deletion available, taking $U_C$, taking $V_C$ or emptying the centre
+gives minima $2p+1,\min(a,e),2p$. With two deletions take $V_C$ and empty
+the inner pairs. Subtracting these optimal costs from the total weight gives
+$M_0+M_2-2M_1=p-1$. The weight sum is at least two, so applying the lemma
+at $r=0,1,2$ as in (6.9) of \cite{fan} yields
+\[
+ \frac{B^2}{AC}\le 2^{12}m^2 2^{-(p-1)}
+ \le 2^{12}(18+7p)^2 2^{-(p-1)} .
+\]
+At $p=29$ the last bound is $200052736/268435456<1$. It decreases thereafter
+since $(228/221)^2<2$. This sufficient test leaves $33\le m\le214$ to check.
+Estimate \eqref{margin} leaves just $33\le m\le39$.
+
+\key{Contributions.} Bowen Zuo developed the approach and coordinated the work.
+Xiaojuan Luo supervised the research direction and is the corresponding author.
+Bowen Zuo provided the ideas, decisions and methods. AI assisted with code
+and manuscript preparation.
+
+\begingroup
+\small
+\renewcommand{\refname}{\large\sffamily\color{navy}References}
+\raggedright
+\begin{thebibliography}{2}
+\bibitem{min} H. Fan, \emph{The last log-concavity inequality for independence
+sequences of trees with perfect matchings}, 2026.
+\href{https://arxiv.org/abs/2612.23787v1}{arXiv:2612.23787v1}.
+\bibitem{fan} H. Fan, \emph{Prescribed and simultaneous failures of log-concavity in
+trees with perfect matchings}, 2026.
+\href{https://arxiv.org/abs/2610.18340v1}{arXiv:2610.18340v1}.
+\end{thebibliography}
+\endgroup
+\vspace{2pt}
+\includegraphics[width=.95\linewidth]{note.pdf}
+\end{document}
