@@ -1,0 +1,448 @@
+Tail41.independent {V : Type} [Fintype V] (G : SimpleGraph V) : Finset (Finset V)
+'Tail41.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.a {V : Type} [Fintype V] (G : SimpleGraph V) (j : ℕ) : ℕ
+'Tail41.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Witness {V : Type} [Fintype V] (m : ℕ) (G : SimpleGraph V) : Prop
+'Tail41.Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Target : Prop
+'Tail41.Target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree : Type 1
+'Tail41.Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.edgeRel (L R : Tail41.Tree) : L.V ⊕ R.V → L.V ⊕ R.V → Prop
+'Tail41.Tree.edgeRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.bridge (L R : Tail41.Tree) : SimpleGraph (L.V ⊕ R.V)
+'Tail41.Tree.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.embedL (L R : Tail41.Tree) : L.G →g L.bridge R
+'Tail41.Tree.embedL' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.embedR (L R : Tail41.Tree) : R.G →g L.bridge R
+'Tail41.Tree.embedR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.central_edge (L R : Tail41.Tree) : (L.bridge R).Adj (Sum.inl L.r) (Sum.inr R.r)
+'Tail41.Tree.central_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.connected (L R : Tail41.Tree) : (L.bridge R).Connected
+'Tail41.Tree.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.cover (L R : Tail41.Tree) : ↑L.G.edgeSet ⊕ ↑R.G.edgeSet ⊕ Unit → ↑(L.bridge R).edgeSet
+'Tail41.Tree.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.cover_surjective (L R : Tail41.Tree) : Function.Surjective (L.cover R)
+'Tail41.Tree.cover_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.bridge_tree (L R : Tail41.Tree) : (L.bridge R).IsTree
+'Tail41.Tree.bridge_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.graft (L R : Tail41.Tree) : Tail41.Tree
+'Tail41.Tree.graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.dot : Tail41.Tree
+'Tail41.Tree.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.size_graft (L R : Tail41.Tree) : Fintype.card (L.graft R).V = Fintype.card L.V + Fintype.card R.V
+'Tail41.Tree.size_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.size_dot : Fintype.card Tail41.Tree.dot.V = 1
+'Tail41.Tree.size_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.indep_iff {V : Type} (G : SimpleGraph V) (s : Finset V) : G.IsIndepSet ↑s ↔ ∀ x ∈ s, ∀ y ∈ s, ¬G.Adj x y
+'Tail41.Tree.indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.indep_bridge (L R : Tail41.Tree) (s : Finset L.V) (t : Finset R.V) :
+  (L.bridge R).IsIndepSet ↑(s.disjSum t) ↔ L.G.IsIndepSet ↑s ∧ R.G.IsIndepSet ↑t ∧ ¬(L.r ∈ s ∧ R.r ∈ t)
+'Tail41.Tree.indep_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.off (L : Tail41.Tree) : Finset (Finset L.V)
+'Tail41.Tree.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.on (L : Tail41.Tree) : Finset (Finset L.V)
+'Tail41.Tree.on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.box {U V : Type} (s : Finset (Finset U)) (t : Finset (Finset V)) : Finset (Finset (U ⊕ V))
+'Tail41.Tree.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mem_box {U V : Type} (s : Finset (Finset U)) (t : Finset (Finset V)) (x : Finset U) (y : Finset V) :
+  x.disjSum y ∈ Tail41.Tree.box s t ↔ x ∈ s ∧ y ∈ t
+'Tail41.Tree.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mem_independent {V : Type} [Fintype V] (G : SimpleGraph V) (s : Finset V) :
+  s ∈ Tail41.independent G ↔ G.IsIndepSet ↑s
+'Tail41.Tree.mem_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mem_off (L : Tail41.Tree) (s : Finset L.V) : s ∈ L.off ↔ L.G.IsIndepSet ↑s ∧ L.r ∉ s
+'Tail41.Tree.mem_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mem_on (L : Tail41.Tree) (s : Finset L.V) : s ∈ L.on ↔ L.G.IsIndepSet ↑s ∧ L.r ∈ s
+'Tail41.Tree.mem_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.family_ext {U V : Type} {f g : Finset (Finset (U ⊕ V))}
+  (h : ∀ (s : Finset U) (t : Finset V), s.disjSum t ∈ f ↔ s.disjSum t ∈ g) : f = g
+'Tail41.Tree.family_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.off_graft (L R : Tail41.Tree) : (L.graft R).off = Tail41.Tree.box L.off (Tail41.independent R.G)
+'Tail41.Tree.off_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.on_graft (L R : Tail41.Tree) : (L.graft R).on = Tail41.Tree.box L.on R.off
+'Tail41.Tree.on_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.decompose (L : Tail41.Tree) : Tail41.independent L.G = L.off ∪ L.on
+'Tail41.Tree.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.off_disjoint_on (L : Tail41.Tree) : Disjoint L.off L.on
+'Tail41.Tree.off_disjoint_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.Paired (L : Tail41.Tree) : Type
+'Tail41.Tree.Paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.OpenRoot (L : Tail41.Tree) : Type
+'Tail41.Tree.OpenRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.Paired.subgraph {L : Tail41.Tree} (P : L.Paired) : L.G.Subgraph
+'Tail41.Tree.Paired.subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.Paired.perfect {L : Tail41.Tree} (P : L.Paired) : P.subgraph.IsPerfectMatching
+'Tail41.Tree.Paired.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.dotOpen : Tail41.Tree.dot.OpenRoot
+'Tail41.Tree.dotOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.OpenRoot.attach {L R : Tail41.Tree} (P : L.OpenRoot) (Q : R.Paired) : (L.graft R).OpenRoot
+'Tail41.Tree.OpenRoot.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mate {L R : Tail41.Tree} (P : L.OpenRoot) (Q : R.OpenRoot) : L.V ⊕ R.V → L.V ⊕ R.V
+'Tail41.Tree.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.OpenRoot.ne_root {L : Tail41.Tree} (P : L.OpenRoot) {x : L.V} (h : x ≠ L.r) : P.f x ≠ L.r
+'Tail41.Tree.OpenRoot.ne_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mate_inv {L R : Tail41.Tree} (P : L.OpenRoot) (Q : R.OpenRoot) : Function.Involutive (Tail41.Tree.mate P Q)
+'Tail41.Tree.mate_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.mate_edge {L R : Tail41.Tree} (P : L.OpenRoot) (Q : R.OpenRoot) (z : L.V ⊕ R.V) :
+  (L.bridge R).Adj z (Tail41.Tree.mate P Q z)
+'Tail41.Tree.mate_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.OpenRoot.close {L R : Tail41.Tree} (P : L.OpenRoot) (Q : R.OpenRoot) : (L.graft R).Paired
+'Tail41.Tree.OpenRoot.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.star : ℕ → Tail41.Tree
+'Tail41.Tree.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.starOpen (n : ℕ) : (Tail41.Tree.star n).OpenRoot
+'Tail41.Tree.starOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.outer (a : ℕ) : Tail41.Tree
+'Tail41.Tree.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.arm (a b : ℕ) : Tail41.Tree
+'Tail41.Tree.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.sides (a b d e : ℕ) : Tail41.Tree
+'Tail41.Tree.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.family (a b c d e : ℕ) : Tail41.Tree
+'Tail41.Tree.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.armPaired (a b : ℕ) : (Tail41.Tree.arm a b).Paired
+'Tail41.Tree.armPaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.familyPaired (a b c d e : ℕ) : (Tail41.Tree.family a b c d e).Paired
+'Tail41.Tree.familyPaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.star_size (n : ℕ) : Fintype.card (Tail41.Tree.star n).V = 2 * n + 1
+'Tail41.Tree.star_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.family_size (a b c d e : ℕ) : Fintype.card (Tail41.Tree.family a b c d e).V = 2 * (5 + a + b + c + d + e)
+'Tail41.Tree.family_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.family_matching (a b c d e : ℕ) : ∃ M, M.IsPerfectMatching
+'Tail41.Tree.family_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.sizePoly {V : Type} (F : Finset (Finset V)) : Polynomial ℕ
+'Tail41.sizePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.sizePoly_coeff {V : Type} [Fintype V] (G : SimpleGraph V) (n : ℕ) :
+  (Tail41.sizePoly (Tail41.independent G)).coeff n = Tail41.a G n
+'Tail41.sizePoly_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.sizePoly_box {U V : Type} (F : Finset (Finset U)) (E : Finset (Finset V)) :
+  Tail41.sizePoly (Tail41.Tree.box F E) = Tail41.sizePoly F * Tail41.sizePoly E
+'Tail41.Tree.sizePoly_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.without (T : Tail41.Tree) : Polynomial ℕ
+'Tail41.Tree.without' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.withRoot (T : Tail41.Tree) : Polynomial ℕ
+'Tail41.Tree.withRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.total (T : Tail41.Tree) : Polynomial ℕ
+'Tail41.Tree.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.total_eq (T : Tail41.Tree) : T.total = T.without + T.withRoot
+'Tail41.Tree.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.without_graft (L R : Tail41.Tree) : (L.graft R).without = L.without * R.total
+'Tail41.Tree.without_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.withRoot_graft (L R : Tail41.Tree) : (L.graft R).withRoot = L.withRoot * R.without
+'Tail41.Tree.withRoot_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.indep_dot (s : Finset Tail41.Tree.dot.V) : Tail41.Tree.dot.G.IsIndepSet ↑s
+'Tail41.Tree.indep_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.off_dot : Tail41.Tree.dot.off = {∅}
+'Tail41.Tree.off_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.on_dot : Tail41.Tree.dot.on = {{Tail41.Tree.dot.r}}
+'Tail41.Tree.on_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.without_dot : Tail41.Tree.dot.without = 1
+'Tail41.Tree.without_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Tree.withRoot_dot : Tail41.Tree.dot.withRoot = Polynomial.X
+'Tail41.Tree.withRoot_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror (n : ℕ) (f g : Polynomial ℕ) : Prop
+'Tail41.Mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.add {n : ℕ} {f g h k : Polynomial ℕ} (u : Tail41.Mirror n f g) (v : Tail41.Mirror n h k) :
+  Tail41.Mirror n (f + h) (g + k)
+'Tail41.Mirror.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.mul {m n : ℕ} {f g h k : Polynomial ℕ} (u : Tail41.Mirror m f g) (v : Tail41.Mirror n h k) :
+  Tail41.Mirror (m + n) (f * h) (g * k)
+'Tail41.Mirror.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.one : Tail41.Mirror 0 1 1
+'Tail41.Mirror.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.freeSlot : Tail41.Mirror 1 1 Polynomial.X
+'Tail41.Mirror.freeSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.selected : Tail41.Mirror 1 Polynomial.X 1
+'Tail41.Mirror.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.raise {n : ℕ} {f g : Polynomial ℕ} (u : Tail41.Mirror n f g) : Tail41.Mirror (n + 1) f (Polynomial.X * g)
+'Tail41.Mirror.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Mirror.read {n : ℕ} {f g : Polynomial ℕ} (u : Tail41.Mirror n f g) {r : ℕ} (hr : r ≤ n) :
+  g.coeff r = f.coeff (n - r)
+'Tail41.Mirror.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Exposed (T : Tail41.Tree) (n : ℕ) (f g : Polynomial ℕ) : Prop
+'Tail41.Exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Closed (T : Tail41.Tree) (n : ℕ) (f g : Polynomial ℕ) : Prop
+'Tail41.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Closed.total {T : Tail41.Tree} {n : ℕ} {f g : Polynomial ℕ} (u : Tail41.Closed T n f g) :
+  Tail41.Mirror n T.total (f + g)
+'Tail41.Closed.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Exposed.total {T : Tail41.Tree} {n : ℕ} {f g : Polynomial ℕ} (u : Tail41.Exposed T n f g) :
+  Tail41.Mirror (n + 1) T.total (Polynomial.X * f + g)
+'Tail41.Exposed.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Exposed.attach {S T : Tail41.Tree} {m n : ℕ} {f g h k : Polynomial ℕ} (u : Tail41.Exposed S m f g)
+  (v : Tail41.Closed T n h k) : Tail41.Exposed (S.graft T) (m + n) (f * (h + k)) (g * h)
+'Tail41.Exposed.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Exposed.close {S T : Tail41.Tree} {m n : ℕ} {f g h k : Polynomial ℕ} (u : Tail41.Exposed S m f g)
+  (v : Tail41.Exposed T n h k) : Tail41.Closed (S.graft T) (m + n + 1) (f * (Polynomial.X * h + k)) (g * h)
+'Tail41.Exposed.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.dot_profile : Tail41.Exposed Tail41.Tree.dot 0 1 1
+'Tail41.dot_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.P : Polynomial ℕ
+'Tail41.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Q : Polynomial ℕ
+'Tail41.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.edge_profile : Tail41.Closed (Tail41.Tree.dot.graft Tail41.Tree.dot) 1 Tail41.Q 1
+'Tail41.edge_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.star_profile (n : ℕ) : Tail41.Exposed (Tail41.Tree.star n) n (Tail41.P ^ n) (Tail41.Q ^ n)
+'Tail41.star_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.W (a : ℕ) : Polynomial ℕ
+'Tail41.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Woff (a : ℕ) : Polynomial ℕ
+'Tail41.Woff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Z (a b : ℕ) : Polynomial ℕ
+'Tail41.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.H (a b : ℕ) : Polynomial ℕ
+'Tail41.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.outer_profile (a : ℕ) : Tail41.Closed (Tail41.Tree.outer a) (a + 1) (Tail41.Woff a) (Tail41.P ^ a)
+'Tail41.outer_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.middle_profile (a : ℕ) :
+  Tail41.Exposed (Tail41.Tree.dot.graft (Tail41.Tree.outer a)) (a + 1) (Tail41.W a) (Tail41.Woff a)
+'Tail41.middle_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.arm_profile (a b : ℕ) :
+  Tail41.Closed (Tail41.Tree.arm a b) (a + b + 2) (Tail41.Z a b) (Tail41.Q ^ b * Tail41.W a)
+'Tail41.arm_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.sides_profile (a b d e : ℕ) :
+  Tail41.Exposed (Tail41.Tree.sides a b d e) (a + b + d + e + 4) (Tail41.H a b * Tail41.H e d)
+    (Tail41.Z a b * Tail41.Z e d)
+'Tail41.sides_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.central (a b c d e : ℕ) : Polynomial ℕ
+'Tail41.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.central_mirror (a b c d e : ℕ) :
+  Tail41.Mirror (5 + a + b + c + d + e) (Tail41.Tree.family a b c d e).total (Tail41.central a b c d e)
+'Tail41.central_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.central_coeff (a b c d e r : ℕ) (hr : r ≤ 5 + a + b + c + d + e) :
+  (Tail41.central a b c d e).coeff r = Tail41.a (Tail41.Tree.family a b c d e).G (5 + a + b + c + d + e - r)
+'Tail41.central_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple : Type
+'Tail41.Triple' does not depend on any axioms
+Tail41.Triple.plus (x y : Tail41.Triple) : Tail41.Triple
+'Tail41.Triple.plus' does not depend on any axioms
+Tail41.Triple.mul (x y : Tail41.Triple) : Tail41.Triple
+'Tail41.Triple.mul' does not depend on any axioms
+Tail41.Triple.shift (x : Tail41.Triple) : Tail41.Triple
+'Tail41.Triple.shift' does not depend on any axioms
+Tail41.Triple.block (k : ℕ) : ℕ → Tail41.Triple
+'Tail41.Triple.block' does not depend on any axioms
+Tail41.Triple.tip (f : Polynomial ℕ) : Tail41.Triple
+'Tail41.Triple.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_add (f g : Polynomial ℕ) :
+  Tail41.Triple.tip (f + g) = (Tail41.Triple.tip f).plus (Tail41.Triple.tip g)
+'Tail41.Triple.tip_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_mul (f g : Polynomial ℕ) : Tail41.Triple.tip (f * g) = (Tail41.Triple.tip f).mul (Tail41.Triple.tip g)
+'Tail41.Triple.tip_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_shift (f : Polynomial ℕ) : Tail41.Triple.tip (Polynomial.X * f) = (Tail41.Triple.tip f).shift
+'Tail41.Triple.tip_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_block (k n : ℕ) : Tail41.Triple.tip ((Polynomial.C k + Polynomial.X) ^ n) = Tail41.Triple.block k n
+'Tail41.Triple.tip_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.free : ℕ → Tail41.Triple
+'Tail41.Triple.free' does not depend on any axioms
+Tail41.Triple.forced : ℕ → Tail41.Triple
+'Tail41.Triple.forced' does not depend on any axioms
+Tail41.Triple.tip_P (n : ℕ) : Tail41.Triple.tip (Tail41.P ^ n) = Tail41.Triple.free n
+'Tail41.Triple.tip_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_Q (n : ℕ) : Tail41.Triple.tip (Tail41.Q ^ n) = Tail41.Triple.forced n
+'Tail41.Triple.tip_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_Q_one : Tail41.Triple.tip Tail41.Q = Tail41.Triple.forced 1
+'Tail41.Triple.tip_Q_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.outside (a : ℕ) : Tail41.Triple
+'Tail41.Triple.outside' does not depend on any axioms
+Tail41.Triple.barred (a b : ℕ) : Tail41.Triple
+'Tail41.Triple.barred' does not depend on any axioms
+Tail41.Triple.branch (a b : ℕ) : Tail41.Triple
+'Tail41.Triple.branch' does not depend on any axioms
+Tail41.Triple.joint (c : ℕ) (h r z w : Tail41.Triple) : Tail41.Triple
+'Tail41.Triple.joint' does not depend on any axioms
+Tail41.Triple.value (a b c d e : ℕ) : Tail41.Triple
+'Tail41.Triple.value' does not depend on any axioms
+Tail41.Triple.tip_outside (a : ℕ) : Tail41.Triple.tip (Tail41.W a) = Tail41.Triple.outside a
+'Tail41.Triple.tip_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_barred (a b : ℕ) : Tail41.Triple.tip (Tail41.Z a b) = Tail41.Triple.barred a b
+'Tail41.Triple.tip_barred' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_branch (a b : ℕ) : Tail41.Triple.tip (Tail41.H a b) = Tail41.Triple.branch a b
+'Tail41.Triple.tip_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.tip_value (a b c d e : ℕ) : Tail41.Triple.tip (Tail41.central a b c d e) = Tail41.Triple.value a b c d e
+'Tail41.Triple.tip_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.Triple.block_hi (k n : ℕ) : (Tail41.Triple.block k n).hi = k ^ n
+'Tail41.Triple.block_hi' depends on axioms: [propext]
+Tail41.Triple.block_mid (k n : ℕ) : k * (Tail41.Triple.block k n).mid = n * k ^ n
+'Tail41.Triple.block_mid' depends on axioms: [propext]
+Tail41.Triple.free_hi (n : ℕ) : (Tail41.Triple.free n).hi = 2 ^ n
+'Tail41.Triple.free_hi' depends on axioms: [propext]
+Tail41.Triple.free_mid (n : ℕ) : 2 * (Tail41.Triple.free n).mid = n * 2 ^ n
+'Tail41.Triple.free_mid' depends on axioms: [propext]
+Tail41.Triple.forced_hi (n : ℕ) : (Tail41.Triple.forced n).hi = 1
+'Tail41.Triple.forced_hi' depends on axioms: [propext]
+Tail41.Triple.forced_mid (n : ℕ) : (Tail41.Triple.forced n).mid = n
+'Tail41.Triple.forced_mid' depends on axioms: [propext]
+Tail41.tree_coefficients (a b c d e : ℕ) :
+  Tail41.Triple.value a b c d e =
+    { hi := Tail41.a (Tail41.Tree.family a b c d e).G (5 + a + b + c + d + e),
+      mid := Tail41.a (Tail41.Tree.family a b c d e).G (5 + a + b + c + d + e - 1),
+      lo := Tail41.a (Tail41.Tree.family a b c d e).G (5 + a + b + c + d + e - 2) }
+'Tail41.tree_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.left (p j : ℕ) : ℕ
+'Tail41.left' does not depend on any axioms
+Tail41.right (p j : ℕ) : ℕ
+'Tail41.right' does not depend on any axioms
+Tail41.counts (p j : ℕ) : Tail41.Triple
+'Tail41.counts' does not depend on any axioms
+Tail41.Breaks (v : Tail41.Triple) : Prop
+'Tail41.Breaks' depends on axioms: [propext]
+Tail41.size_formula (p j : ℕ) : 5 + Tail41.left p j + p + (p + 1) + p + Tail41.right p j = 12 + j + 7 * p
+'Tail41.size_formula' depends on axioms: [propext, Quot.sound]
+Tail41.split_order {m : ℕ} (h : 33 ≤ m) : ∃ p j, 3 ≤ p ∧ j < 7 ∧ m = 12 + j + 7 * p
+'Tail41.split_order' depends on axioms: [propext, Quot.sound]
+Tail41.base0 : Tail41.counts 3 0 = { hi := 272465, mid := 20730788, lo := 1623529558 }
+'Tail41.base0' does not depend on any axioms
+Tail41.base1 : Tail41.counts 3 1 = { hi := 539217, mid := 40398069, lo := 3240732154 }
+'Tail41.base1' does not depend on any axioms
+Tail41.base2 : Tail41.counts 3 2 = { hi := 1068113, mid := 78686790, lo := 6466780655 }
+'Tail41.base2' does not depend on any axioms
+Tail41.base3 : Tail41.counts 3 3 = { hi := 2125905, mid := 155782807, lo := 12954517813 }
+'Tail41.base3' does not depend on any axioms
+Tail41.base4 : Tail41.counts 3 4 = { hi := 4232273, mid := 308394728, lo := 25947128012 }
+'Tail41.base4' does not depend on any axioms
+Tail41.base5 : Tail41.counts 3 5 = { hi := 8445009, mid := 615705401, lo := 52079663540 }
+'Tail41.base5' does not depend on any axioms
+Tail41.base6 : Tail41.counts 3 6 = { hi := 16852049, mid := 1229237130, lo := 104524234477 }
+'Tail41.base6' does not depend on any axioms
+Tail41.front {j : ℕ} (hj : j < 7) : Tail41.Breaks (Tail41.counts 3 j)
+'Tail41.front' depends on axioms: [propext]
+Tail41.first_tail : Tail41.counts 4 0 = { hi := 4272417, mid := 585597315, lo := 163030601619 }
+'Tail41.first_tail' does not depend on any axioms
+Tail41.outside_hi (n : ℕ) : (Tail41.Triple.outside n).hi = 2 ^ n + 1
+'Tail41.outside_hi' depends on axioms: [propext]
+Tail41.outside_mid (n : ℕ) : (Tail41.Triple.outside n).mid = (Tail41.Triple.free n).mid + 2 ^ n + n
+'Tail41.outside_mid' depends on axioms: [propext]
+Tail41.barred_hi (a p : ℕ) : (Tail41.Triple.barred a p).hi = 2 ^ p
+'Tail41.barred_hi' depends on axioms: [propext]
+Tail41.barred_mid (a p : ℕ) :
+  (Tail41.Triple.barred a p).mid = 2 ^ p * (a + 1 + 2 ^ (a + 1)) + (Tail41.Triple.free p).mid
+'Tail41.barred_mid' depends on axioms: [propext]
+Tail41.branch_hi (n p : ℕ) : (Tail41.Triple.branch n p).hi = 2 ^ n + 1 + 2 ^ p
+'Tail41.branch_hi' depends on axioms: [propext]
+Tail41.branch_mid (n p : ℕ) :
+  (Tail41.Triple.branch n p).mid =
+    (Tail41.Triple.free n).mid + 2 ^ n + n + p * (2 ^ n + 1) + (Tail41.Triple.barred n p).mid
+'Tail41.branch_mid' depends on axioms: [propext]
+Tail41.twice_mid (n p : ℕ) :
+  2 * (Tail41.Triple.branch n p).mid =
+    4 * 2 ^ n * 2 ^ p + (2 * p + 2 + n) * 2 ^ n + (2 * n + 2 * p) + (2 * n + 2 + p) * 2 ^ p
+'Tail41.twice_mid' depends on axioms: [propext]
+Tail41.barred_lower (n p : ℕ) : 2 * 2 ^ n * 2 ^ p ≤ (Tail41.Triple.barred n p).mid
+'Tail41.barred_lower' depends on axioms: [propext]
+Tail41.scale_lower {p : ℕ} (hp : 4 ≤ p) : 4 * p ≤ 2 ^ p
+'Tail41.scale_lower' depends on axioms: [propext, Quot.sound]
+Tail41.far_lower {n p : ℕ} (h : 2 * p + 3 ≤ n) : 8 * (2 ^ p) ^ 2 ≤ 2 ^ n
+'Tail41.far_lower' depends on axioms: [propext]
+Tail41.mid_estimate {p n y u : ℕ} (hp : 4 ≤ p) (hn : n ≤ 2 * p + 6) (hy : 4 * p ≤ y) (hu : 8 * y ^ 2 ≤ u) :
+  4 * u * y + (2 * p + 2 + n) * u + (2 * n + 2 * p) + (2 * n + 2 + p) * y ≤ 2 * (3 * u * y)
+'Tail41.mid_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.hi_estimate {y u : ℕ} (hy : 16 ≤ y) (hu : 8 * y ^ 2 ≤ u) : 32 * (u + 1 + y) ≤ 33 * u
+'Tail41.hi_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.ArmBounds (n p : ℕ) : Prop
+'Tail41.ArmBounds' depends on axioms: [propext]
+Tail41.arm_bounds {n p : ℕ} (hp : 4 ≤ p) (hl : 2 * p + 3 ≤ n) (hr : n ≤ 2 * p + 6) : Tail41.ArmBounds n p
+'Tail41.arm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.center_hi (a p e : ℕ) :
+  (Tail41.Triple.value a p (p + 1) p e).hi =
+    (Tail41.Triple.branch a p).hi * (Tail41.Triple.branch e p).hi + 2 * (2 ^ p) ^ 3
+'Tail41.center_hi' depends on axioms: [propext]
+Tail41.center_mid (a p e : ℕ) :
+  (Tail41.Triple.value a p (p + 1) p e).mid =
+    (p + 1 + 2 * 2 ^ p) * (Tail41.Triple.branch a p).hi * (Tail41.Triple.branch e p).hi +
+          (Tail41.Triple.branch a p).mid * (Tail41.Triple.branch e p).hi +
+        (Tail41.Triple.branch a p).hi * (Tail41.Triple.branch e p).mid +
+      ((p + 1) * (2 ^ p) ^ 3 + 2 * (2 ^ p) ^ 2 * ((Tail41.Triple.barred a p).mid + (Tail41.Triple.barred e p).mid))
+'Tail41.center_mid' depends on axioms: [propext, Quot.sound]
+Tail41.joint_lo (c : ℕ) (h r z w : Tail41.Triple) :
+  (Tail41.Triple.free c).hi * z.mid * w.mid ≤ (Tail41.Triple.joint c h r z w).lo
+'Tail41.joint_lo' does not depend on any axioms
+Tail41.center_lo (a p e : ℕ) : 8 * 2 ^ a * 2 ^ e * (2 ^ p) ^ 3 ≤ (Tail41.Triple.value a p (p + 1) p e).lo
+'Tail41.center_lo' depends on axioms: [propext]
+Tail41.main_mid {c y u v l r s t : ℕ} (hc : 2 * c ≤ y) (hl : 32 * l ≤ 33 * u) (hr : 32 * r ≤ 33 * v)
+  (hs : s ≤ 3 * u * y) (ht : t ≤ 3 * v * y) : (c + 2 * y) * l * r + s * r + l * t ≤ 9 * u * v * y
+'Tail41.main_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.side_mid {c y u v z w : ℕ} (hc : 2 * c ≤ y) (hy : 16 ≤ y) (hu : 8 * y ^ 2 ≤ u) (hv : 8 * y ^ 2 ≤ v)
+  (hz : z ≤ 3 * u * y) (hw : w ≤ 3 * v * y) : c * y ^ 3 + 2 * y ^ 2 * (z + w) ≤ 2 * u * v * y
+'Tail41.side_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.middle_bound {a p e : ℕ} (hp : 4 ≤ p) (l : Tail41.ArmBounds a p) (r : Tail41.ArmBounds e p) :
+  (Tail41.Triple.value a p (p + 1) p e).mid ≤ 11 * 2 ^ a * 2 ^ e * 2 ^ p
+'Tail41.middle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.margin {a p e : ℕ} (hp : 4 ≤ p) (l : Tail41.ArmBounds a p) (r : Tail41.ArmBounds e p) :
+  (Tail41.Triple.value a p (p + 1) p e).mid ^ 2 + (8 * 2 ^ p - 121) * (2 ^ a * 2 ^ e * 2 ^ p) ^ 2 ≤
+    (Tail41.Triple.value a p (p + 1) p e).lo * (Tail41.Triple.value a p (p + 1) p e).hi
+'Tail41.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.uniform_break {a p e : ℕ} (hp : 4 ≤ p) (ha : 2 * p + 3 ≤ a) (ha' : a ≤ 2 * p + 6) (he : 2 * p + 3 ≤ e)
+  (he' : e ≤ 2 * p + 6) : Tail41.Breaks (Tail41.Triple.value a p (p + 1) p e)
+'Tail41.uniform_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.tail {p j : ℕ} (hp : 4 ≤ p) (hj : j < 7) : Tail41.Breaks (Tail41.counts p j)
+'Tail41.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.all_scales {p j : ℕ} (hp : 3 ≤ p) (hj : j < 7) : Tail41.Breaks (Tail41.counts p j)
+'Tail41.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.witness_of_value {m a b c d e : ℕ} (hm : 5 + a + b + c + d + e = m)
+  (h : Tail41.Breaks (Tail41.Triple.value a b c d e)) : Tail41.Witness m (Tail41.Tree.family a b c d e).G
+'Tail41.witness_of_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.exampleTree (m : ℕ) : Tail41.Tree
+'Tail41.exampleTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.exampleTree_spec (m : ℕ) (h : 33 ≤ m) : Tail41.Witness m (Tail41.exampleTree m).G
+'Tail41.exampleTree_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.all_orders : Tail41.Target
+'Tail41.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail41.all_orders_explicit (m : ℕ) (hm : 33 ≤ m) :
+  ∃ V x G,
+    Fintype.card V = 2 * m ∧
+      G.IsTree ∧
+        (∃ M, M.IsPerfectMatching) ∧
+          have A := fun j => {s ∈ {s | G.IsIndepSet ↑s} | s.card = j}.card;
+          A (m - 1) ^ 2 < A (m - 2) * A m
+'Tail41.all_orders_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tail41.Target : Prop :=
+∀ (m : ℕ), 33 ≤ m → ∃ V x G, Tail41.Witness m G
+def Tail41.Witness : {V : Type} → [Fintype V] → ℕ → SimpleGraph V → Prop :=
+fun {V} [Fintype V] m G =>
+  Fintype.card V = 2 * m ∧
+    G.IsTree ∧ (∃ M, M.IsPerfectMatching) ∧ Tail41.a G (m - 1) ^ 2 < Tail41.a G (m - 2) * Tail41.a G m
+def Tail41.a : {V : Type} → [Fintype V] → SimpleGraph V → ℕ → ℕ :=
+fun {V} [Fintype V] G j => {s ∈ Tail41.independent G | s.card = j}.card
+def Tail41.independent : {V : Type} → [Fintype V] → SimpleGraph V → Finset (Finset V) :=
+fun {V} [Fintype V] G => {s | G.IsIndepSet ↑s}
+def Tail41.exampleTree : ℕ → Tail41.Tree :=
+fun m =>
+  have p := (m - 12) / 7;
+  have j := (m - 12) % 7;
+  Tail41.Tree.family (Tail41.left p j) p (p + 1) p (Tail41.right p j)
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Statement 
+exit 0 elapsed 1.458
+replaying Statement
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Bridge 
+exit 0 elapsed 1.438
+replaying Bridge
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Matching 
+exit 0 elapsed 1.533
+replaying Matching
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Counting 
+exit 0 elapsed 1.535
+replaying Counting
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Profiles 
+exit 0 elapsed 1.689
+replaying Profiles
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Triple 
+exit 0 elapsed 1.608
+replaying Triple
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Period 
+exit 0 elapsed 1.543
+replaying Period
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Arm 
+exit 0 elapsed 1.617
+replaying Arm
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Center 
+exit 0 elapsed 1.69
+replaying Center
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Main 
+exit 0 elapsed 1.533
+replaying Main
+$ $HOME/.cache/spark-lean-toolchain/lean-4.33.1-linux_aarch64/bin/leanchecker --verbose Audit 
+exit 0 elapsed 1.581
+replaying Audit

@@ -1,0 +1,76 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "883dfad1a5db5da46d1da455086a610701a0dde9",
+  "source_repo": "AlexZander-666/perfect-matching-even-orders",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "ca6ac9c2049580493910dc2062b2340a076ae7b35f452fdd54f4bd8f265e5052",
+  "kernel_log_sha256": "23c16cd0f02237d447f61467d72ce80d9878032868eb17c4f0e40ba4295133eb",
+  "kernel_log": "evidence/kernel.log",
+  "project_source_sha256": {
+    "proof/Statement.lean": "1ebae57a605bb71b5b94ef23df9a1b72ee7e2a0584c4aee64e684f8c707b5869",
+    "proof/Bridge.lean": "84ababe9b3ebec1f9add4b1022ce49291cc4619c90a71f814c1fd788a85274d7",
+    "proof/Matching.lean": "4e72f77f9d3afc01d3286f6585dbdc23a0685e5b676c1e482adb3f017d3784c5",
+    "proof/Counting.lean": "1415b26acaa528b99c5235dbbe0410314fc074b47ca214c67aa5bee0f5b46e0e",
+    "proof/Profiles.lean": "0bba09baf9a54bdb8144c92a0bbb1e238965d732796fcd8f9a781546c5c58021",
+    "proof/Triple.lean": "e355d814d4db5237463fd103e46f0524047522c06e0bb315ef9e19069ea65ea2",
+    "proof/Period.lean": "cee5f1921aaebb6834414386c6334ecfa3e093c593adef7cb2db16834c0f4d1c",
+    "proof/Arm.lean": "f24fa8dbd14efbdb9fd106d73bc12e78fd26805f6697142535456df159ea9d5f",
+    "proof/Center.lean": "977ce38a42f529ef9b4a828e66489496c6f828c53e471bd0c2924ada58e2ebcc",
+    "proof/Main.lean": "4e074143ae09cef7ddfd1ba91d9181444ba2902bb4441ad577959aabdaec8f62",
+    "proof/Audit.lean": "9ed5553a84ba49fdefa95cac4fb302856516625ab70d86e1904ce16ad0a26c1c",
+    "proof/lake-manifest.json": "5cf6cb71d4f0b1886e0d1cc9f9e4a1b583b61c98e7e974454c67e1f6b5519a9f",
+    "proof/lakefile.toml": "32f5d648d4cf3ccac73f50e21a1588a6ff2c4478481c5f582d6100342e83f59a",
+    "proof/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "proof/verify.py": "de764ee7c9b2c6baa879ab408f32ed369c01f7d504cb30c30fc0bc3cdba45b95"
+  },
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "local_replay_modules": [
+    "Statement",
+    "Bridge",
+    "Matching",
+    "Counting",
+    "Profiles",
+    "Triple",
+    "Period",
+    "Arm",
+    "Center",
+    "Main",
+    "Audit"
+  ],
+  "project_module_count": 11,
+  "claims": [
+    {
+      "claim_id": "even-orders-from-66",
+      "statement_hash": "fbb149495b20c39fbb2ca4da7928afe1ead27019db42625290bcd8bfd7547113",
+      "natural_statement": "For every integer m >= 33 there exists a finite simple undirected tree on 2m vertices with a perfect matching whose numbers a_j of independent vertex sets of size j satisfy a_(m-1)^2 < a_(m-2) a_m.",
+      "proof_declaration": "Tail41.all_orders_explicit",
+      "canonical_declaration": "Tail41.Target",
+      "lean_file": "proof/Main.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false
+  },
+  "supplementary_control_sha256": "e8e9c81f1e4aba14829b42ecc7ec61c9becc26abb154baaf2e968991a9615b1c",
+  "archive_sha256": "758660d3894574aa65d514d5efde1626af8489a7f0a0703c408d1d935cfb017a",
+  "paper_sha256": "944d08c5035de7a41d89f2b0863b7d3deb1c5bbbbd16d2b8abafb4422b7f0d3e"
+}
